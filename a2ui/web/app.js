@@ -177,3 +177,8 @@ window.craftstudio = {
     draw();
   },
 };
+
+// --- Optional hand-gesture input (../gestures/, WiggleControl). Off unless the URL has ?gestures=. ---
+if (new URLSearchParams(location.search).has('gestures')) {
+  import('../gestures/index.mjs').then(module => module.mountGestures(window.craftstudio)).catch(reportError);
+}

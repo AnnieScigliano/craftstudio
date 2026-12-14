@@ -1,0 +1,183 @@
+{
+  "$schema_note": "Every leaf parameter is {value, source, ...}. source = measured (taken directly from the reference measurements), derived (computed from measurements, e.g. a median or range midpoint), or chosen (our decision for CraftStudio identity / Spanish content). Templates read .value. Units: pct_h = percent of frame height, pct_w = percent of frame width, px_at_1080w = pixels on a 1080x1920 frame, frames at 30 fps, s = seconds.",
+  "version": "0.1.0",
+  "date": "2026-12-14",
+  "references": {
+    "vicarb0nato": "https://www.instagram.com/reel/DfaJ1QQgnKe/",
+    "mewtru": "https://www.instagram.com/reel/DUrAE-akQLE/",
+    "alexcandothat": "https://www.instagram.com/reel/DfTSc37NXJF/ (0-62 s)",
+    "evidence": "kit/references/*.md, kit/references/shots.json"
+  },
+  "identity_ref": "kit/tokens/identity.json",
+  "frame": {
+    "width": { "value": 1080, "source": "measured", "note": "all three references 1080x1920" },
+    "height": { "value": 1920, "source": "measured" },
+    "fps": { "value": 30, "source": "measured" }
+  },
+
+  "rhythm": {
+    "avg_shot_s": { "value": 1.8, "source": "derived", "measured": { "vicarb0nato": 1.5, "mewtru": 2.1, "alexcandothat": 2.48 }, "note": "middle of the measured 1.5-2.5" },
+    "shot_s_min": { "value": 0.5, "source": "measured", "note": "shortest recap shots (alex hook 0.5-0.8 s)" },
+    "shot_s_max": { "value": 4.5, "source": "derived", "measured": { "p90": [2.5, 3.32, 4.52] } },
+    "cuts_per_10s_target": { "value": 5.0, "source": "derived", "measured_range": [3.87, 6.5] },
+    "montage_jump_cut_s": { "value": 1.1, "source": "derived", "measured_range": [0.7, 1.3], "note": "fixed-angle assembly montage (vicarb0nato 38.7-57.6 s)" },
+    "hook_s": { "value": 2.0, "source": "derived", "measured": { "vicarb0nato": 2.27, "mewtru": 2.1, "alexcandothat": 2.9 }, "note": "result/promise block before context starts" },
+    "first_cut_max_s": { "value": 2.1, "source": "measured", "measured": [1.03, 2.1, 1.0] },
+    "result_first_max_s": { "value": 1.0, "source": "measured", "note": "vicarb0nato shows the finished object worn 0-1.03 s" },
+    "hook_recap_cuts": { "value": 3, "source": "measured", "note": "optional: alex shows 3 earlier-progress shots of 0.5-0.8 s in the hook" },
+    "cut_alignment": { "value": "phrase_boundary", "source": "measured", "note": "mewtru: 52% of cuts within 100 ms of a caption change vs 35% random; alex: not aligned; vic: weak (24% vs 10%)" },
+    "cut_alignment_tolerance_frames": { "value": 3, "source": "chosen" },
+    "max_pause_s": { "value": 0.3, "source": "derived", "measured": { "vicarb0nato": 0.26, "mewtru": 0.14, "alexcandothat": 0.32 }, "note": "longest silence (< voice-25 dB) in each reel" },
+    "arc": { "value": ["result_or_promise", "context_or_parts", "making", "fail_fix_optional", "it_works_reaction", "result_in_use", "cta"], "source": "measured", "note": "observed order in all three; fail->fix in 2 of 3" }
+  },
+
+  "captions": {
+    "mode": { "value": "karaoke_word", "source": "chosen", "options": ["karaoke_word", "word_group", "typewriter"], "note": "karaoke = alex; word_group = mewtru; typewriter = vicarb0nato hook" },
+    "font_family": { "value": "$identity.font.caption", "resolved": "Inter", "source": "chosen", "reference_faces": "Montserrat Black-like (alex), Poppins Bold-like (mewtru), thin rounded sans (vic)" },
+    "font_weight": { "value": 900, "source": "chosen", "measured_note": "alex heavy/black, mewtru bold 700" },
+    "font_size_pct_h": { "value": 3.4, "source": "derived", "measured": { "alexcandothat": 3.6, "vicarb0nato": 3.2, "mewtru": 2.1 } },
+    "font_size_pct_h_word_group_mode": { "value": 2.4, "source": "chosen", "measured": { "mewtru": 2.1 }, "note": "slightly larger than mewtru for phone legibility" },
+    "case": { "value": "sentence", "source": "chosen", "options": ["upper", "lower", "sentence"], "measured": { "alexcandothat": "upper", "mewtru": "lower", "vicarb0nato": "lower" } },
+    "letter_spacing_em": { "value": 0.0, "source": "chosen" },
+    "fill_color": { "value": "$identity.color.bone", "resolved": "#F4EEE2", "source": "chosen", "measured": { "alexcandothat": "#FBFBFD", "mewtru": "#F9FAFD", "vicarb0nato": "#FCF7F5" } },
+    "highlight_mode": { "value": "color_active_word", "source": "measured", "note": "alex: active word recolored, no scale/box" },
+    "highlight_color": { "value": "$identity.color.gold", "resolved": "#C9A24E", "source": "chosen", "measured": { "alexcandothat": "#F6FA10" } },
+    "highlight_color_alt": { "value": "$identity.color.leaf", "resolved": "#A8C256", "source": "chosen" },
+    "stroke_px_at_1080w": { "value": 4, "source": "measured", "measured_range": [3, 4], "note": "alex black outline" },
+    "stroke_color": { "value": "$identity.color.ink", "resolved": "#16120D", "source": "chosen" },
+    "shadow": { "value": { "offset_px": [0, 3], "blur_px": 8, "opacity": 0.45 }, "source": "chosen", "note": "alex shows a soft shadow under the outline; size estimated by eye" },
+    "box": { "value": null, "source": "chosen", "word_group_mode_box": { "color": "$identity.color.ink", "opacity": 0.3, "radius_px": 14, "pad_px": [8, 16] }, "note": "mewtru uses a faint translucent dark rounded box (~25-35%, inferred)" },
+    "y_pct": { "value": 70, "source": "derived", "measured": { "alexcandothat": 68.5, "mewtru": 78, "vicarb0nato": 41 }, "note": "center of caption line from top; fixed for whole video (alex)" },
+    "y_pct_word_group_mode": { "value": 78, "source": "measured", "note": "mewtru" },
+    "safe_x_pct": { "value": 6, "source": "chosen", "note": "alex's widest line reaches ~95% of W; we keep 6% margins" },
+    "lines": { "value": 1, "source": "measured", "note": "all spoken captions single-line" },
+    "words_per_group": { "value": 3, "source": "measured", "note": "alex: 61 of 73 groups are 3 words; mewtru 2-4" },
+    "words_per_group_max": { "value": 4, "source": "measured" },
+    "max_chars": { "value": 16, "source": "chosen", "measured": { "alexcandothat_typical": 14, "alexcandothat_max": 24 }, "note": "Spanish words run long; break groups above 16 chars" },
+    "group_min_s": { "value": 0.35, "source": "derived", "measured_p10": [0.3, 0.4] },
+    "group_target_s": { "value": 0.7, "source": "derived", "measured_median": { "mewtru": 0.53, "alexcandothat": 0.77 } },
+    "group_max_s": { "value": 1.4, "source": "measured", "note": "alex p90" },
+    "word_highlight_min_s": { "value": 0.1, "source": "measured", "note": "alex p10 0.11 s; median 0.23 s" },
+    "timing": { "value": "word_onset_sync", "source": "measured", "note": "highlight steps at word onsets (~3.3 words/s); groups swap at phrase boundaries" },
+    "lead_frames": { "value": 0, "source": "chosen", "note": "swap on the word onset frame" },
+    "pop_in_frames": { "value": 0, "source": "measured", "note": "no scale/fade entrance in any reference; glyph bbox constant from first frame" },
+    "pop_scale_from": { "value": 1.0, "source": "measured" },
+    "exit": { "value": "hard_swap", "source": "measured" },
+    "emoji": { "value": false, "source": "measured", "note": "no on-screen emoji in any reference" },
+    "profanity_mask": { "value": "*", "source": "measured", "note": "alex: F*CKING" },
+    "typewriter": {
+      "chars_per_frame": { "value": 1, "source": "measured", "note": "vicarb0nato ~30 chars/s" },
+      "font_size_pct_h": { "value": 3.2, "source": "measured" },
+      "y_pct": { "value": 41, "source": "measured" },
+      "decoration": { "value": "sparkle_glyphs", "source": "measured", "note": "small ✦ around the line; we render them in gold" },
+      "use": { "value": "hook_line_and_labels", "source": "measured" }
+    }
+  },
+
+  "title": {
+    "reveal": { "value": "word_by_word", "source": "measured", "note": "mewtru 0.2 s/word, vicarb0nato 0.24 s/word, each word instant" },
+    "word_interval_s": { "value": 0.2, "source": "measured", "measured_range": [0.2, 0.24] },
+    "word_pop_in_frames": { "value": 0, "source": "measured" },
+    "cap_height_pct_h": { "value": 5.5, "source": "measured", "measured": { "mewtru": 5.5, "vicarb0nato": 5.6 } },
+    "lines_max": { "value": 3, "source": "measured" },
+    "block_y_pct": { "value": [17, 35], "source": "measured", "measured": { "mewtru": [17, 33], "vicarb0nato": [31, 59] }, "note": "top-third block; keep the face/object visible below" },
+    "two_tone": { "value": true, "source": "measured", "note": "plain words in heavy sans + key noun in accent face/color" },
+    "plain_font": { "value": "$identity.font.caption", "resolved": "Inter", "weight": 900, "color": "$identity.color.bone", "source": "chosen", "measured_face": "Anton-like condensed (mewtru)" },
+    "accent_font": { "value": "$identity.font.title", "resolved": "Cormorant Garamond", "style": "italic", "weight": 600, "color": "$identity.color.gold", "source": "chosen", "measured_face": "yellow brush script #F1C612 (mewtru), pink pixel/serif #F7B3D0 (vic)" },
+    "accent_overlap_pct_of_line": { "value": 25, "source": "measured", "note": "mewtru script overlaps the bottom of the previous line (estimated from crop)" },
+    "hold_until": { "value": "first_cut", "source": "measured", "note": "title disappears on the first cut (1.2-2.1 s)" },
+    "series_part_label": { "value": true, "source": "measured", "note": "'part two' (mewtru) and 'pt. 40??' (alex) in the hook" }
+  },
+
+  "title_box": {
+    "use": { "value": "series_hook_and_cta", "source": "measured", "note": "alex: TikTok-native rounded box 0-6.0 s and again for end CTA" },
+    "fill": { "value": "$identity.color.ink", "resolved": "#16120D", "opacity": 0.85, "source": "chosen", "measured": "#3694EE" },
+    "fill_alt": { "value": "$identity.color.sky", "resolved": "#9CC7E6", "text_color": "$identity.color.ink", "source": "chosen" },
+    "text_color": { "value": "$identity.color.bone", "source": "chosen", "measured": "#FFFFFF" },
+    "font": { "value": "$identity.font.caption", "weight": 600, "source": "chosen" },
+    "radius_px_at_1080w": { "value": 20, "source": "measured", "measured_range": [18, 20] },
+    "width_pct_w_max": { "value": 66, "source": "measured", "measured": 65 },
+    "line_height_px_at_1080w": { "value": 70, "source": "measured" },
+    "y_pct": { "value": 59, "source": "measured" },
+    "cta_y_pct": { "value": 19, "source": "measured", "measured_range": [17, 21] },
+    "hold_s": { "value": 6.0, "source": "measured" },
+    "entrance_frames": { "value": 0, "source": "measured" }
+  },
+
+  "labels": {
+    "use": { "value": "parts_list", "source": "measured", "note": "vicarb0nato labels each part while shown" },
+    "font": { "value": "$identity.font.caption", "weight": 600, "case": "upper", "source": "chosen", "measured_face": "uppercase pixel font" },
+    "cap_height_pct_h": { "value": 2.0, "source": "measured" },
+    "lines_max": { "value": 2, "source": "measured" },
+    "y_top_pct": { "value": 31, "source": "measured" },
+    "width_pct_w_max": { "value": 45, "source": "measured", "measured_range": [37, 44] },
+    "color": { "value": "$identity.color.bone", "source": "chosen" },
+    "outline_px_at_1080w": { "value": 2, "source": "measured", "measured_range": [1, 2] },
+    "outline_color": { "value": "$identity.color.ink", "source": "chosen" },
+    "entrance": { "value": "typewriter", "chars_per_frame": 1, "source": "measured" },
+    "hold_s": { "value": 2.0, "source": "derived", "measured_range": [1.5, 2.5] }
+  },
+
+  "punch_in": {
+    "enabled": { "value": true, "source": "measured", "note": "rare: 1 snap in 62 s (alex)" },
+    "trigger": { "value": "jump_cut_same_take", "source": "measured", "note": "used to hide a jump cut, not tied to emphasis words" },
+    "scale": { "value": 1.2, "source": "measured", "measured": { "alexcandothat_47.0s": 1.2 } },
+    "in_frames": { "value": 0, "source": "measured", "note": "snap" },
+    "ease": { "value": "none_snap", "source": "measured" },
+    "hold_s": { "value": "until_next_cut", "source": "measured" },
+    "min_gap_s": { "value": 8.0, "source": "chosen", "note": "references use <= 1 per minute; we allow a bit more on jump-cut-heavy talking heads" },
+    "slow_push": {
+      "enabled": { "value": true, "source": "measured", "note": "mewtru reveal shot" },
+      "scale_from": { "value": 1.0, "source": "measured" },
+      "scale_to": { "value": 1.15, "source": "chosen", "measured": 1.43, "note": "the measured 1.43 may include camera motion; digital-only 1.15 avoids softness" },
+      "duration": { "value": "shot", "source": "measured", "measured_s": 2.1 },
+      "ease": { "value": "ease_in_quad", "source": "measured", "note": "slow start, accelerating (cumulative 1.00,1.02,1.06,1.13,1.24,1.34,1.43)" },
+      "use": { "value": "reveal_or_static_broll", "source": "chosen" }
+    }
+  },
+
+  "transitions": {
+    "default": { "value": "hard_cut", "source": "measured", "note": "87/87 verified cuts are hard cuts; 0 flashes, whips, dissolves, zoom transitions" },
+    "allowed": { "value": ["hard_cut"], "source": "measured" },
+    "duration_frames": { "value": 0, "source": "measured" },
+    "motion_energy_source": { "value": "in_camera", "source": "measured", "note": "whip-like blur in alex comes from hand-held moves, not edits" }
+  },
+
+  "stickers": {
+    "enabled": { "value": false, "source": "measured", "note": "no stickers, arrows, PiP or emoji in any reference" },
+    "sparkles": { "value": { "enabled": true, "color": "$identity.color.gold", "count": [3, 6], "size_px_at_1080w": [10, 22], "scope": "hook_typewriter_only" }, "source": "chosen", "measured_note": "vic uses small white ✦ glyphs around the hook line" },
+    "pip": { "value": false, "source": "measured", "note": "earlier-episode B-roll shown full-frame" }
+  },
+
+  "color": {
+    "grade": { "value": "natural_slight_warm", "source": "measured", "note": "no visible LUT/grade/grain in any reference" },
+    "saturation_mean": { "value": 0.22, "source": "derived", "measured": { "vicarb0nato": 0.17, "mewtru": 0.29, "alexcandothat": 0.22 }, "unit": "HSV S, 0-1" },
+    "luma_mean": { "value": 0.45, "source": "derived", "measured": { "vicarb0nato": 0.46, "mewtru": 0.48, "alexcandothat": 0.39 }, "unit": "Rec.709 Y, 0-1" },
+    "contrast_luma_std": { "value": 0.24, "source": "measured", "measured_range": [0.233, 0.248] },
+    "warmth_r_minus_b": { "value": 12, "source": "derived", "measured": { "vicarb0nato": 9, "mewtru": 16, "alexcandothat": 11 }, "unit": "0-255 mean R-B" },
+    "grain": { "value": 0, "source": "measured" },
+    "accent_from_product": { "value": true, "source": "measured", "note": "the product/screen supplies the accent color (pink, cream, purple LED)" }
+  },
+
+  "sound": {
+    "voice_lufs": { "value": -14, "source": "derived", "measured": { "vicarb0nato": -14.7, "mewtru": -14.1, "alexcandothat": -13.7 } },
+    "true_peak_dbtp": { "value": -1.0, "source": "chosen", "measured": { "vicarb0nato": 0.1, "mewtru": -0.9, "alexcandothat": 0.9 }, "note": "references clip; we keep headroom" },
+    "lra_lu": { "value": 4, "source": "derived", "measured": { "vicarb0nato": 5.4, "mewtru": 2.4, "alexcandothat": 6.3 } },
+    "max_pause_s": { "value": 0.3, "source": "derived", "note": "see rhythm.max_pause_s" },
+    "bed": { "value": "none", "source": "measured", "note": "no beat periodicity (autocorr <= 0.05), no sustained tonal lines in gaps; at most a faint floor ~20 dB under voice (unconfirmed)" },
+    "bed_db_under_voice": { "value": 22, "source": "chosen", "note": "only if an optional bed is enabled" },
+    "sfx_set": { "value": [], "source": "measured", "note": "high-frequency transients near cuts no more frequent than at random in all three" },
+    "sfx_optional": { "value": { "typewriter_tick": { "enabled": false, "db_under_voice": 24 } }, "source": "chosen" },
+    "beat_aligned_cuts": { "value": false, "source": "measured" }
+  },
+
+  "cta": {
+    "style": { "value": "series_next_part", "source": "measured", "options": ["series_next_part", "joke_follow_box", "none_result_montage"] },
+    "duration_s": { "value": 4.0, "source": "measured", "measured": { "mewtru": 4.2 } },
+    "voice_line": { "value": true, "source": "measured", "note": "mewtru says 'make sure you follow for part three' under the overlay" },
+    "type": { "value": "same_as_title", "source": "measured", "note": "mewtru reuses the title's two-tone pair; alex reuses the title box" },
+    "y_pct": { "value": [38, 46], "source": "measured", "note": "mewtru CTA block; alex box at 17-21%" },
+    "result_in_use_before_cta_s": { "value": 5.0, "source": "derived", "measured": { "vicarb0nato": 7.0 } },
+    "credit_original_creator": { "value": "post_caption", "source": "measured", "note": "vic: 'Idea @meshtimes' in description, not on screen" }
+  }
+}

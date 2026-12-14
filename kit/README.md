@@ -7,7 +7,7 @@ The kit keeps the grammar measured in three reference reels (`references/`) and 
 
 - The hook shows the object or a face at 0 s; the title builds word by word every 0.2 s, two-tone (Inter Bold plus a Cormorant italic accent word in gold), and leaves on the first cut.
 - All cuts are hard cuts. Shots average 1.5–2.5 s, and dead air is cut to under about 0.3 s.
-- Captions are karaoke groups of 3 words that swap with no animation: bone text with an ink outline, the active word in gold, 3.4 % of frame height, 70 % from the top.
+- Captions (Ani's default, 2026-12-14): uppercase Inter SemiBold in bone, groups of up to 3 words, each word typed on as it is spoken, 70 % from the top. The karaoke highlight (active word in gold) stays as a variant: `captions.mode = "karaoke_word"`.
 - A punch-in is a rare 1.20× snap that hides a jump cut.
 - No music bed and no SFX by default. Loudness is −14 LUFS / −1 dBTP.
 

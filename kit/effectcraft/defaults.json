@@ -46,7 +46,10 @@
     ],
     "activeScale": 100,
     "activeFrames": 2,
-    "tailSeconds": 0.3
+    "tailSeconds": 0.3,
+    "$mode": "typewriter = uppercase words typed on as spoken (Ani's default); karaoke = colour highlight on the active word",
+    "mode": "typewriter",
+    "typeCharsPerFrame": 1
   },
   "title": {
     "text": "Le di un *editor* / a mi daimon",

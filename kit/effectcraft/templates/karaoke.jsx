@@ -71,8 +71,22 @@ for (var g = 0; g < P.groups.length; g++) {
 
       if (K.shadow && K.shadow.enabled) dropShadow(L, { color: K.shadow.color, opacity: K.shadow.opacity, distance: K.shadow.distanceFrac * size, softness: K.shadow.softnessFrac * size });
 
-      // Active-word highlight: Fill Color animator with hold keys.
       var wd = grp.words[i];
+      if (K.mode === "typewriter") {
+        // Typewriter (Ani's default, 2026-12-14): each word types on at its spoken start, K.typeCharsPerFrame
+        // characters per frame, never slower than the word itself; no colour highlight.
+        var tStart = Math.max(gIn, wd.start);
+        var nCh = String(wd.text).length;
+        var tEnd = Math.min(tStart + F(Math.ceil(nCh / K.typeCharsPerFrame)), Math.max(tStart + F(1), wd.end));
+        var ta = L.property("ADBE Text Properties").property("ADBE Text Animators").addProperty("ADBE Text Animator");
+        ta.name = "typewriter";
+        var tsel = ta.property("ADBE Text Selectors").addProperty("ADBE Text Selector");
+        ta.property("ADBE Text Animator Properties").addProperty("ADBE Text Opacity").setValue(0);
+        try { tsel.property("Advanced").property("Smoothness").setValue(0); } catch (e) { writeLn("smoothness: " + e); }
+        keys(tsel.property("ADBE Text Percent Start"), (tStart > gIn + 0.001 ? [[gIn, 0]] : []).concat([[tStart, 0], [tEnd, 100]]), "linear");
+        continue;
+      }
+      // Active-word highlight: Fill Color animator with hold keys.
       var wEnd = (i + 1 < grp.words.length) ? grp.words[i + 1].start : wd.end;
       if (K.highlightStays) wEnd = gOut;
       var anim = L.property("ADBE Text Properties").property("ADBE Text Animators").addProperty("ADBE Text Animator");

@@ -75,6 +75,11 @@ def spec_overrides(spec, frame_w=1080):
     take("karaoke", "fontSizeFrac", fs / 100 if fs else None, "captions.font_size_pct_h")
     case = _v(c, "case")
     take("karaoke", "case", case, "captions.case")
+    mode = _v(c, "mode")
+    if mode in ("typewriter", "karaoke_word"):
+        take("karaoke", "mode", "typewriter" if mode == "typewriter" else "karaoke", "captions.mode")
+        if mode == "typewriter":
+            take("karaoke", "font", "Inter/SemiBold", "captions.font_weight")
     for k, d in (("fill_color", "fill"), ("highlight_color", "highlight"), ("stroke_color", "stroke")):
         take("karaoke", d, _v(c, k), "captions." + k)
     st = _v(c, "stroke_px_at_1080w")

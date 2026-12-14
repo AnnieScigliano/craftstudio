@@ -1,0 +1,25 @@
+{
+  "name": "craftstudio-a2ui",
+  "version": "0.1.0",
+  "private": true,
+  "description": "A2UI projection of FilmCraft's command registry and sequence, rendered in Three.js with Proyección",
+  "license": "MIT OR Apache-2.0",
+  "type": "module",
+  "engines": {"node": ">=20.19"},
+  "scripts": {
+    "build": "node web/build.mjs",
+    "start": "node web/build.mjs && node bridge/server.mjs",
+    "jsonl": "node bridge/emit-jsonl.mjs",
+    "test": "node --test test/",
+    "screenshots": "node tools/screenshots.mjs"
+  },
+  "dependencies": {
+    "proyeccion": "https://github.com/AlterMundi/proyeccion/releases/download/v0.1.0-alpha.24/proyeccion-0.1.0-alpha.24.tgz",
+    "three": "0.182.0",
+    "ws": "8.23.0"
+  },
+  "devDependencies": {
+    "esbuild": "0.24.2",
+    "playwright-core": "1.60.0"
+  }
+}

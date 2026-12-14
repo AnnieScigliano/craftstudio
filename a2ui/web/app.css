@@ -1,0 +1,51 @@
+:root {
+  color-scheme: dark;
+  font: 16px/1.4 system-ui, sans-serif;
+  background: #0f1517;
+  color: #e8f0ee;
+}
+body { margin: 0; }
+main { position: relative; height: 100vh; }
+header {
+  position: absolute; z-index: 2; top: 12px; left: 16px; max-width: 34rem;
+  padding: 10px 14px; border-radius: 10px; background: rgba(15, 21, 23, 0.82);
+  pointer-events: none;
+}
+header h1 { margin: 0 0 4px; font-size: 1.15rem; }
+header p { margin: 0; font-size: 0.875rem; color: #b8cbc7; }
+#connection-status { margin-top: 4px; color: #e0c27a; }
+#viewport { position: absolute; inset: 0; overflow: hidden; }
+#viewport canvas { display: block; }
+
+/* A2UI panels: dimensions and styling belong to the host (Proyección contract). */
+.proyeccion-surface {
+  box-sizing: border-box;
+  padding: 16px 18px;
+  border: 1px solid #3f5a56;
+  border-radius: 14px;
+  background: rgba(22, 31, 33, 0.94);
+  font: 16px/1.35 system-ui, sans-serif;
+  --a2ui-color-background: transparent;
+  --a2ui-color-on-background: #e8f0ee;
+  --a2ui-color-surface: #263634;
+  --a2ui-color-on-surface: #e8f0ee;
+  --a2ui-color-secondary: #263634;
+  --a2ui-color-on-secondary: #e8f0ee;
+  --a2ui-color-secondary-hover: #34504c;
+  --a2ui-color-border: #4f6f6a;
+  --a2ui-color-primary: #e0a84a;
+  --a2ui-color-primary-hover: #f0bd64;
+  --a2ui-color-on-primary: #17110a;
+  --a2ui-color-input: #1b2628;
+  --a2ui-color-on-input: #e8f0ee;
+  --a2ui-row-gap: 6px;
+  --a2ui-button-padding: 6px 10px;
+}
+
+/* Weighted children (clips and gaps on a lane) take exactly their share of the row. */
+.proyeccion-surface [style*="flex"] { min-width: 0; }
+.proyeccion-surface [style*="flex"]:has(> .a2ui-button) { display: flex; }
+.proyeccion-surface [style*="flex"] > .a2ui-button {
+  flex: 1; min-width: 0; margin: 1px; padding: 4px 6px;
+  overflow: hidden; white-space: nowrap; text-overflow: ellipsis;
+}

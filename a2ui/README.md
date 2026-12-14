@@ -43,6 +43,27 @@ npm run screenshots                    # with the bridge running: headless Chrom
 `samples/timeline-snapshot.jsonl` and `samples/timeline-demo.jsonl` are saved outputs of the two
 JSONL commands against the demo project.
 
+## Native mode: FilmCraft projects itself
+
+`bridge/native.mjs` drives a FilmCraft built from our upstream branch
+[`AnnieScigliano/filmcraft:a2ui-projection`](https://github.com/AnnieScigliano/filmcraft/tree/a2ui-projection),
+whose MCP server serves the timeline and the palette itself (`a2ui://filmcraft/timeline`,
+`a2ui://filmcraft/commands`) and runs their actions through its `a2ui_action` tool, which checks the
+project revision. The relay only forwards: `projection.mjs` is not used, except for the Program
+monitor surface, which FilmCraft does not serve yet.
+
+```sh
+# in the filmcraft checkout
+cargo build -p filmcraft-cli --no-default-features --features filmcraft-automation/a2ui
+# here
+FILMCRAFT_CLI=/path/to/target/debug/filmcraft-cli npm run start:native
+OUT=/abs/dir npm run demo:native     # screenshots, native-demo.mp4 (system ffmpeg) and a JSON summary
+```
+
+Same page, same endpoints. A daimon's `POST /api/command` is relayed as an `a2ui_action` from
+`sourceComponentId: daimon_<name>`, so FilmCraft applies the same revision check (in FilmCraft
+itself, agents use `command_run`; the relay is a prototype convenience).
+
 ## What it does
 
 ```text

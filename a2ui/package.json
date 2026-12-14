@@ -11,7 +11,9 @@
     "start": "node web/build.mjs && node bridge/server.mjs",
     "jsonl": "node bridge/emit-jsonl.mjs",
     "test": "node --test test/",
-    "screenshots": "node tools/screenshots.mjs"
+    "screenshots": "node tools/screenshots.mjs",
+    "start:native": "node web/build.mjs && node bridge/native.mjs",
+    "demo:native": "node tools/native-demo.mjs"
   },
   "dependencies": {
     "proyeccion": "https://github.com/AlterMundi/proyeccion/releases/download/v0.1.0-alpha.24/proyeccion-0.1.0-alpha.24.tgz",

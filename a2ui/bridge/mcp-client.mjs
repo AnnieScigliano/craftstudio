@@ -11,7 +11,7 @@ export const DEFAULT_CLI = process.env.FILMCRAFT_CLI
  * (`--demo`, or `--project /abs/p.fcproj`). With the 0.21.1 release, plain `mcp` is already
  * headless and `--headless` is refused; builds from `main` need `--headless` (or `--demo`).
  */
-export async function connectFilmcraft({cli = DEFAULT_CLI, args = ['--demo'], log = () => {}} = {}) {
+export async function connectFilmcraft({cli = DEFAULT_CLI, args = ['--demo'], capabilities = {}, log = () => {}} = {}) {
   const child = spawn(cli, ['mcp', ...args], {stdio: ['pipe', 'pipe', 'pipe']});
   const pending = new Map();
   let nextId = 1;
@@ -50,7 +50,7 @@ export async function connectFilmcraft({cli = DEFAULT_CLI, args = ['--demo'], lo
   }
 
   const init = await request('initialize', {
-    protocolVersion: '2025-06-18', capabilities: {},
+    protocolVersion: '2025-06-18', capabilities,
     clientInfo: {name: 'craftstudio-a2ui-bridge', version: '0.1.0'},
   });
   child.stdin.write(JSON.stringify({jsonrpc: '2.0', method: 'notifications/initialized'}) + '\n');
@@ -72,8 +72,17 @@ export async function connectFilmcraft({cli = DEFAULT_CLI, args = ['--demo'], lo
     return text ? JSON.parse(text) : null;
   }
 
+  // For --native: the whole tools/call result (isError, _meta) or the JSON-RPC error, unthrown.
+  function call(name, args = {}) {
+    return serial(() => request('tools/call', {name, arguments: args}))
+      .then(result => ({result}), error => ({error}));
+  }
+
   return {
     server: init.serverInfo,
+    call,
+    readResource: async uri => (await serial(() => request('resources/read', {uri}))).contents?.[0],
+    listResources: async () => (await serial(() => request('resources/list', {}))).resources ?? [],
     instructions: init.instructions,
     tool,
     commandList: () => json('command_list', {}),

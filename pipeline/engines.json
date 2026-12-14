@@ -1,0 +1,14 @@
+{
+  "$comment": "Pinned engines and resource limits for the CraftStudio pipeline (one place). Paths expand ~ and ${VAR}. Every heavy command runs under systemd-run --user --scope -p MemoryMax=<memory_max>. Install the engines with tools/install-engines.sh.",
+  "filmcraft": {
+    "version": "0.21.1",
+    "cli": "~/.local/opt/craft/filmcraft-0.21.1-linux-x86_64/bin/filmcraft-cli",
+    "ticks_per_second": 254016000000
+  },
+  "effectcraft": {
+    "version": "0.26.0",
+    "cli": "~/.local/opt/craft/effectcraft-0.26.0-linux-x86_64/bin/effectcraft-cli"
+  },
+  "ffmpeg": { "cli": "ffmpeg", "ffprobe": "ffprobe", "threads": 2 },
+  "limits": { "memory_max": "3G", "timeout_s": { "script": 300, "render": 1800, "export": 3600 } }
+}

@@ -1,0 +1,402 @@
+{
+ "id": "harmonic-beacon-piloto",
+ "version": "v4",
+ "intent": "projects/harmonic-beacon/intent.json",
+ "output": {
+  "path": "${work}/out/harmonic-beacon-piloto-v4.mp4",
+  "sha256_16": "e7939f99980c21f1",
+  "duration_s": 68.533333,
+  "frame": {
+   "width": 1080,
+   "height": 1920,
+   "fps": 30
+  }
+ },
+ "engines": {
+  "filmcraft": "0.21.1",
+  "effectcraft": "0.26.0"
+ },
+ "engine_paths": "pipeline/engines.json",
+ "sources": [
+  {
+   "id": "ani",
+   "kind": "video",
+   "path": "${raw}/source/MVI_5695-0050-0300-720p.mp4",
+   "sha256_16": "17d20fcf19e16727",
+   "credit": "Ani (AlterMundi), MVI_5695; only Ani appears (consent update 2026-12-14)",
+   "words": "${cc}/pilot/work/words.json"
+  },
+  {
+   "id": "listen",
+   "kind": "still",
+   "path": "${cc}/pilot/listen-mockup/listen-mockup-390.png",
+   "sha256_16": "e5b5a678a35639ab",
+   "credit": "Listen screen recreation rendered from the webapp's own code (early-birds 7e3a312); labelled 'recreación' on screen"
+  },
+  {
+   "id": "device",
+   "kind": "still",
+   "path": "${raw}/assets-local/beacon-device.jpg",
+   "sha256_16": "08c22b9f83dc77f5",
+   "credit": "harmonicbeacon.com (published material, consent 2026-12-14); shows Nico (consented)"
+  },
+  {
+   "id": "rasg",
+   "kind": "still",
+   "path": "${raw}/assets-local/beacon-device.jpg",
+   "sha256_16": "08c22b9f83dc77f5",
+   "credit": "harmonicbeacon.com (published material); detail crop of beacon-device.jpg"
+  },
+  {
+   "id": "chain",
+   "kind": "still",
+   "path": "${raw}/assets-repos/beacon-instrumento.jpg",
+   "sha256_16": "071670457555254d",
+   "credit": "AlterMundi Beacon repository asset (beacon-instrumento.jpg)"
+  },
+  {
+   "id": "spatial",
+   "kind": "still",
+   "path": "${raw}/site/img/beacon-spatializer-interface.webp",
+   "sha256_16": "13abcc8f433362cb",
+   "credit": "harmonicbeacon.com (published material): Beacon spatializer interface"
+  },
+  {
+   "id": "cad",
+   "kind": "still",
+   "path": "${raw}/assets-repos/rasgador-render-iso.png",
+   "sha256_16": "5b952b3262e658aa",
+   "credit": "AlterMundi rasgador repository render (rasgador-render-iso.png)"
+  },
+  {
+   "id": "people",
+   "kind": "still",
+   "path": "${raw}/site/img/hero-session.jpg",
+   "sha256_16": "1fa8ebcf4f379cbe",
+   "credit": "harmonicbeacon.com hero-session.jpg (published material, everyone's consent 2026-12-14)"
+  },
+  {
+   "id": "oliva_neutral",
+   "kind": "image",
+   "path": "${raw}/assets-local/Oliva-V3-neutra.png",
+   "sha256_16": "3ca1414d6a3de3f3",
+   "credit": "Oliva avatar V3 (own identity asset)"
+  },
+  {
+   "id": "oliva_wave",
+   "kind": "image",
+   "path": "${raw}/assets-local/Oliva-V3-saludo.png",
+   "sha256_16": "6706b7f4439093f3",
+   "credit": "Oliva avatar V3 (own identity asset)"
+  },
+  {
+   "id": "mark",
+   "kind": "image",
+   "path": "${cc}/pilot/work/mark.png",
+   "sha256_16": "eea174117b2213ad",
+   "credit": "Harmonic Beacon mark (rendered from assets-local/mark.svg)"
+  },
+  {
+   "id": "bed",
+   "kind": "audio",
+   "path": "${raw}/source/luz-de-manana-5120-5250.flac",
+   "sha256_16": "58c4ffc36e2b4a2c",
+   "credit": "Harmonic Beacon, 'Luz de mañana' (recording), 51:20-52:50 of the master, cut by CompAII"
+  }
+ ],
+ "loudness": {
+  "integrated_lufs": -14.1,
+  "lra_lu": 6.0,
+  "true_peak_dbtp": -1.0
+ },
+ "audio_levels": {
+  "voice_lufs": -29.1,
+  "voice_gain_db": 13.1,
+  "bed_lufs": -35.1,
+  "bed_gain_db": 19.1,
+  "reference_lufs": -16.0
+ },
+ "jump_cuts_punched": [
+  {
+   "at_s": 5.433,
+   "src_gap_s": 1.347,
+   "scale": 1.2
+  },
+  {
+   "at_s": 6.367,
+   "src_gap_s": 0.207,
+   "scale": 1.0
+  },
+  {
+   "at_s": 37.1,
+   "src_gap_s": 0.327,
+   "scale": 1.2
+  },
+  {
+   "at_s": 47.333,
+   "src_gap_s": 1.06,
+   "scale": 1.0
+  },
+  {
+   "at_s": 49.2,
+   "src_gap_s": 4.553,
+   "scale": 1.2
+  },
+  {
+   "at_s": 50.7,
+   "src_gap_s": 3.4,
+   "scale": 1.0
+  }
+ ],
+ "effectcraft_builds": {
+  "captions": {
+   "render": "${work}/ec/captions/captions.mov",
+   "kind": "alpha",
+   "hash": "f3f55c79d1425981"
+  },
+  "title": {
+   "render": "${work}/ec/title/title.mov",
+   "kind": "alpha",
+   "hash": "ec7c907e35d17032"
+  },
+  "band": {
+   "render": "${work}/ec/band/band.png",
+   "kind": "still",
+   "hash": "5c9f3462ca4de50c"
+  },
+  "tag_hook": {
+   "render": "${work}/ec/tag_hook/tag_hook.png",
+   "kind": "still",
+   "hash": "a0ac90be361462d7"
+  },
+  "lt_ani": {
+   "render": "${work}/ec/lt_ani/lt_ani.mov",
+   "kind": "alpha",
+   "hash": "2f636c3973fcbb97"
+  },
+  "lab_1": {
+   "render": "${work}/ec/lab_1/lab_1.mov",
+   "kind": "alpha",
+   "hash": "01303aca57f25d3d"
+  },
+  "lab_2": {
+   "render": "${work}/ec/lab_2/lab_2.mov",
+   "kind": "alpha",
+   "hash": "ee304425601384f0"
+  },
+  "lab_device": {
+   "render": "${work}/ec/lab_device/lab_device.mov",
+   "kind": "alpha",
+   "hash": "d329d0b87c1c50b1"
+  },
+  "lab_rasg": {
+   "render": "${work}/ec/lab_rasg/lab_rasg.mov",
+   "kind": "alpha",
+   "hash": "71135aea531c4f52"
+  },
+  "lab_people": {
+   "render": "${work}/ec/lab_people/lab_people.mov",
+   "kind": "alpha",
+   "hash": "6a13c0c0df622c76"
+  },
+  "c_series": {
+   "render": "${work}/ec/c_series/c_series.mov",
+   "kind": "alpha",
+   "hash": "1ed79905ff3fa842"
+  },
+  "c_motor": {
+   "render": "${work}/ec/c_motor/c_motor.mov",
+   "kind": "alpha",
+   "hash": "f1ea02c050460980"
+  },
+  "c_pareidolia": {
+   "render": "${work}/ec/c_pareidolia/c_pareidolia.mov",
+   "kind": "alpha",
+   "hash": "89d59d32df2bd320"
+  },
+  "lt_oliva": {
+   "render": "${work}/ec/lt_oliva/lt_oliva.mov",
+   "kind": "alpha",
+   "hash": "5d92375f94b882ce"
+  },
+  "c_listen": {
+   "render": "${work}/ec/c_listen/c_listen.mov",
+   "kind": "alpha",
+   "hash": "9998fbef88f5b9b5"
+  },
+  "endcard": {
+   "render": "${work}/ec/endcard/endcard.mp4",
+   "kind": "opaque",
+   "hash": "a89f38912dc7546d"
+  }
+ },
+ "filmcraft": {
+  "project": "${work}/fc/harmonic-beacon-piloto-v4.fcproj",
+  "batches": [
+   "fc/10-project.jsonl",
+   "fc/20-place.jsonl",
+   "fc/30-effects.jsonl",
+   "fc/40-export-preset.jsonl",
+   "fc/41-export-audio.jsonl",
+   "fc/42-export-video-00.jsonl",
+   "fc/42-export-video-01.jsonl",
+   "fc/42-export-video-02.jsonl",
+   "fc/42-export-video-03.jsonl",
+   "fc/42-export-video-04.jsonl",
+   "fc/42-export-video-05.jsonl",
+   "fc/42-export-video-06.jsonl",
+   "fc/42-export-video-07.jsonl",
+   "fc/42-export-video-08.jsonl",
+   "fc/42-export-video-09.jsonl",
+   "fc/42-export-video-10.jsonl",
+   "fc/42-export-video-11.jsonl"
+  ],
+  "bed_envelope_db": [
+   [
+    0.0,
+    -6
+   ],
+   [
+    2.9,
+    -6
+   ],
+   [
+    3.6,
+    -19
+   ],
+   [
+    57.8333,
+    -19
+   ],
+   [
+    58.5333,
+    -6
+   ],
+   [
+    67.7333,
+    -6
+   ],
+   [
+    68.5233,
+    -60.0
+   ]
+  ]
+ },
+ "render_commands": {
+  "pipeline": "python3 pipeline/compile.py projects/harmonic-beacon/intent.json --stage all",
+  "engine_calls": [
+   "~/.local/opt/craft/filmcraft-0.21.1-linux-x86_64/bin/filmcraft-cli --compact run ${work}/fc/10-project.jsonl --save-as ${work}/fc/harmonic-beacon-piloto-v4.fcproj",
+   "~/.local/opt/craft/filmcraft-0.21.1-linux-x86_64/bin/filmcraft-cli --compact --project ${work}/fc/harmonic-beacon-piloto-v4.fcproj --save run ${work}/fc/20-place.jsonl",
+   "~/.local/opt/craft/filmcraft-0.21.1-linux-x86_64/bin/filmcraft-cli --compact --project ${work}/fc/harmonic-beacon-piloto-v4.fcproj --save run ${work}/fc/30-effects.jsonl",
+   "~/.local/opt/craft/filmcraft-0.21.1-linux-x86_64/bin/filmcraft-cli --compact --data-dir ${work}/fc/filmcraft-data --project ${work}/fc/harmonic-beacon-piloto-v4.fcproj --save run ${work}/fc/40-export-preset.jsonl",
+   "~/.local/opt/craft/filmcraft-0.21.1-linux-x86_64/bin/filmcraft-cli --compact --data-dir ${work}/fc/filmcraft-data --project ${work}/fc/harmonic-beacon-piloto-v4.fcproj --save run ${work}/fc/41-export-audio.jsonl",
+   "~/.local/opt/craft/filmcraft-0.21.1-linux-x86_64/bin/filmcraft-cli --compact --data-dir ${work}/fc/filmcraft-data --project ${work}/fc/harmonic-beacon-piloto-v4.fcproj --save run ${work}/fc/42-export-video-00.jsonl",
+   "~/.local/opt/craft/filmcraft-0.21.1-linux-x86_64/bin/filmcraft-cli --compact --data-dir ${work}/fc/filmcraft-data --project ${work}/fc/harmonic-beacon-piloto-v4.fcproj --save run ${work}/fc/42-export-video-01.jsonl",
+   "~/.local/opt/craft/filmcraft-0.21.1-linux-x86_64/bin/filmcraft-cli --compact --data-dir ${work}/fc/filmcraft-data --project ${work}/fc/harmonic-beacon-piloto-v4.fcproj --save run ${work}/fc/42-export-video-02.jsonl",
+   "~/.local/opt/craft/filmcraft-0.21.1-linux-x86_64/bin/filmcraft-cli --compact --data-dir ${work}/fc/filmcraft-data --project ${work}/fc/harmonic-beacon-piloto-v4.fcproj --save run ${work}/fc/42-export-video-03.jsonl",
+   "~/.local/opt/craft/filmcraft-0.21.1-linux-x86_64/bin/filmcraft-cli --compact --data-dir ${work}/fc/filmcraft-data --project ${work}/fc/harmonic-beacon-piloto-v4.fcproj --save run ${work}/fc/42-export-video-04.jsonl",
+   "~/.local/opt/craft/filmcraft-0.21.1-linux-x86_64/bin/filmcraft-cli --compact --data-dir ${work}/fc/filmcraft-data --project ${work}/fc/harmonic-beacon-piloto-v4.fcproj --save run ${work}/fc/42-export-video-05.jsonl",
+   "~/.local/opt/craft/filmcraft-0.21.1-linux-x86_64/bin/filmcraft-cli --compact --data-dir ${work}/fc/filmcraft-data --project ${work}/fc/harmonic-beacon-piloto-v4.fcproj --save run ${work}/fc/42-export-video-06.jsonl",
+   "~/.local/opt/craft/filmcraft-0.21.1-linux-x86_64/bin/filmcraft-cli --compact --data-dir ${work}/fc/filmcraft-data --project ${work}/fc/harmonic-beacon-piloto-v4.fcproj --save run ${work}/fc/42-export-video-07.jsonl",
+   "~/.local/opt/craft/filmcraft-0.21.1-linux-x86_64/bin/filmcraft-cli --compact --data-dir ${work}/fc/filmcraft-data --project ${work}/fc/harmonic-beacon-piloto-v4.fcproj --save run ${work}/fc/42-export-video-08.jsonl",
+   "~/.local/opt/craft/filmcraft-0.21.1-linux-x86_64/bin/filmcraft-cli --compact --data-dir ${work}/fc/filmcraft-data --project ${work}/fc/harmonic-beacon-piloto-v4.fcproj --save run ${work}/fc/42-export-video-09.jsonl",
+   "~/.local/opt/craft/filmcraft-0.21.1-linux-x86_64/bin/filmcraft-cli --compact --data-dir ${work}/fc/filmcraft-data --project ${work}/fc/harmonic-beacon-piloto-v4.fcproj --save run ${work}/fc/42-export-video-10.jsonl",
+   "~/.local/opt/craft/filmcraft-0.21.1-linux-x86_64/bin/filmcraft-cli --compact --data-dir ${work}/fc/filmcraft-data --project ${work}/fc/harmonic-beacon-piloto-v4.fcproj --save run ${work}/fc/42-export-video-11.jsonl",
+   "ffmpeg -v error -y -threads 2 -f concat -safe 0 -i ${work}/fc/segments/video.txt -i ${work}/fc/segments/mix.wav -map 0:v -map 1:a -c:v copy -c:a aac -b:a 320k -ar 48000 -shortest -movflags +faststart ${work}/out/harmonic-beacon-piloto-v4.mp4"
+  ]
+ },
+ "decisions": [
+  "Ani v2: Listen plays a recording; never say 'en vivo'. The Listen screen is a labelled recreación.",
+  "Ani v2: Oliva's parts are on-screen text only (Oliva cards).",
+  "Ani v2/v3: band title '¿Qué es el sonido de fondo?' (now a style-spec title box).",
+  "Ani v3: bed = 'Luz de mañana' excerpt at -19 dB under the voice, -6 dB in hook / Oliva card / end, limiter -1.5 dBFS.",
+  "Ani v3: the cut list (BLOCKS) is approved; v4 keeps it frame for frame."
+ ],
+ "qa": {
+  "loudness_v4": {
+   "integrated_lufs": -14.1,
+   "lra_lu": 6.0,
+   "true_peak_dbtp": -1.0,
+   "method": "ffmpeg ebur128=peak=true on the final mp4"
+  },
+  "loudness_v3": {
+   "integrated_lufs": -18.0,
+   "lra_lu": 11.3,
+   "true_peak_dbtp": -1.5
+  },
+  "frames": {
+   "expected": 2056,
+   "output": 2056,
+   "fps": 30,
+   "duration_s": 68.533
+  },
+  "captions": {
+   "vad_threshold_db": -30.6,
+   "groups": 68,
+   "group_onset_offset_s": {
+    "median": -0.023,
+    "median_abs": 0.06,
+    "within_100ms": 0.586,
+    "matched": 29
+   },
+   "words_with_voice_within_100ms": 0.993,
+   "captions_over_silence_gt_0.5s": [
+    {
+     "group": "que",
+     "start": 54.3667,
+     "silence_s": 0.77
+    }
+   ],
+   "longest_pauses_s": [
+    {
+     "dur": 0.89,
+     "at": 16.27
+    },
+    {
+     "dur": 0.77,
+     "at": 54.37
+    },
+    {
+     "dur": 0.46,
+     "at": 22.19
+    },
+    {
+     "dur": 0.43,
+     "at": 45.65
+    },
+    {
+     "dur": 0.42,
+     "at": 6.03
+    }
+   ]
+  },
+  "captions_note": "99.3 % of caption words have voice within +-100 ms of their onset frame; group swaps sit a median 0.06 s from the nearest voice onset. One group ('que', 54.37 s) stays up over 0.77 s of Ani's own pause (ASR gave the word 1.28 s). Longest pauses (0.89 s at 16.27 s, A1c->A2a) belong to the approved cut list, which v4 keeps as is."
+ },
+ "comparison": {
+  "side_by_side": "${work}/compare/sbs-v4-vs-alexcandothat.mp4 (1440x1344, 68.5 s, v4 audio, labelled)",
+  "contact_sheet": "${work}/compare/contact-v3-v4-ref.jpg (v3 FFmpeg / v4 Craft / @alexcandothat at 7 matched moments, labelled)",
+  "previews_in_repo": [
+   "projects/harmonic-beacon/previews/contact-v3-v4-ref.jpg",
+   "projects/harmonic-beacon/previews/v4-strip.jpg"
+  ],
+  "reference": "@alexcandothat Jarvis pt. 40 (https://www.instagram.com/reel/DfTSc37NXJF/), raw media in ${work}/../references/media/DfTSc37NXJF.mp4, used for internal comparison only"
+ },
+ "fallback": {
+  "path": "${work}/fallback/harmonic-beacon-piloto-v4-ffmpeg-fallback.mp4",
+  "loudness": {
+   "integrated_lufs": -14.4,
+   "true_peak_dbtp": -0.9
+  },
+  "missing": "slow pushes, fit_blur, grade, every overlay except karaoke, end card render, bed ducking and the master limiter (see pipeline/craftpipe/fallback.py)"
+ },
+ "notes": [
+  "v4 = v3's approved cut list (13 blocks, same source ranges; shot starts snapped to word onsets, within 1 frame of v3). Total 68.533 s, 2056 frames.",
+  "Framing: 9:16 full frame on Ani (static crop per shot, scale 266.7 % of the 720p source, centre x 600-660). Every same-take jump cut (6) toggles a 1.20x snap punch-in to hide it (the spec's 'rare' punch-in; the approved cut simply has 6 jump cuts). Soft: the 720p source is upscaled 2.67x (3.2x when punched); face tracking and a 1080p/4K source are the fix.",
+  "Stills: cover crops with an ease-in slow push (1.0->1.04..1.15; rasg is v3's detail zoom 1.9->2.15); the spatializer UI is fit_blur (whole image over a blurred dimmed copy).",
+  "Graphics (EffectCraft): karaoke captions (Inter Bold, bone + ink outline, active word gold, v3's GOLD_WORDS rest in leaf, y 70 %, groups <= 3 words regrouped per block so none straddles a cut, groups < 0.35 s merged), word-by-word hook title shortened to 'Una guitarra / que nadie toca.' (cap 4.5 % H, ink stroke for busy photos), the band title as a style-spec title box, 'recreación' tag on every Listen shot, typewriter part labels, Ani/Oliva lower thirds, three Oliva DATO/NOTA cards + the closing Oliva card (text only, as decided), and a new end card (mark, CTA chip BEACON, Oliva, credits).",
+  "Audio (FilmCraft): voice ranges +13.1 dB to -16 LUFS ref, 70 Hz high-pass, 25/35 ms fades only on discontinuous edges; 'Luz de mañana' bed +19.1 dB to the same ref, keyframed -19 dB under the voice and -6 dB open in hook / Oliva card / end with 0.7 s ramps, 0.8 s fade-out; hard limiter -1.5 dBFS on Mix; export normalised to -14 LUFS / -1 dBTP.",
+  "Export is segmented (12 cut-aligned segments, one FilmCraft process each, 2 threads) because a single 68 s export is OOM-killed at the 3 GB scope; audio is exported once for the whole timeline and muxed. Frame count verified (2056).",
+  "Gaps: face tracking; the dead-air rule (<= 0.3 s) is not enforced because the cut list is approved (3 pauses 0.43-0.89 s remain); no SFX/whoosh (spec says none); captions come from ASR word timings (faster-whisper medium) without manual correction; band title kicker is small (1.25 % H) on phones; no A2UI/Holodeck surface yet; FFmpeg fallback is minimal.",
+  "Not published: Oliva publishes after review with Ani."
+ ]
+}

@@ -1,0 +1,162 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://craftstudio.local/pipeline/edit-intent.schema.json",
+  "title": "CraftStudio edit intent v0.1",
+  "description": "What a reel should be, independent of the engine: word-anchored blocks over source media, shots, overlays, captions, title, punch-ins, audio bed + ducking, end card and export. pipeline/compile.py turns it into EffectCraft builds and a FilmCraft plan (or the FFmpeg fallback). Keys starting with $ are comments. Strings may use ${var} from `vars`. Relative paths are relative to the repo root.",
+  "type": "object",
+  "required": ["intent_version", "id", "frame", "blocks", "export"],
+  "properties": {
+    "intent_version": { "const": "0.1" },
+    "id": { "type": "string" },
+    "version": { "type": "string" },
+    "language": { "type": "string" },
+    "description": { "type": "string" },
+    "vars": { "type": "object", "additionalProperties": { "type": "string" } },
+    "style": { "type": "object", "properties": { "spec": { "type": "string" }, "identity": { "type": "string" } } },
+    "frame": {
+      "type": "object", "required": ["width", "height", "fps"],
+      "properties": { "width": { "type": "integer" }, "height": { "type": "integer" }, "fps": { "type": "number" } }
+    },
+    "sources": {
+      "description": "Recorded media with speech. `words` = word timings (faster-whisper segments or flat [{text,start,end}]).",
+      "type": "object",
+      "additionalProperties": {
+        "type": "object", "required": ["kind", "path"],
+        "properties": {
+          "kind": { "enum": ["video", "audio"] },
+          "path": { "type": "string" },
+          "words": { "type": "string" },
+          "credit": { "type": "string" },
+          "reframe": {
+            "type": "object",
+            "properties": {
+              "mode": { "enum": ["static_crop", "fit", "face_track"], "description": "face_track is reserved for a later milestone" },
+              "aspect": { "type": "string" },
+              "center": { "$ref": "#/$defs/xy" },
+              "punch_center_y": { "type": "number", "description": "source-pixel y kept centred when punched in" }
+            }
+          }
+        }
+      }
+    },
+    "stills": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object", "required": ["path"],
+        "properties": {
+          "path": { "type": "string" },
+          "fit": { "enum": ["cover", "fit_blur"], "description": "cover = fill 9:16 around focus; fit_blur = whole image over a blurred, dimmed cover copy (V1 + V2)" },
+          "focus": { "$ref": "#/$defs/xy", "description": "fractions of the image" },
+          "push": { "type": "array", "items": { "type": "number" }, "minItems": 2, "maxItems": 2, "description": "zoom (x cover) at shot start/end, eased in (style-spec slow_push)" },
+          "credit": { "type": "string" },
+          "disclosure": { "type": "string" }
+        }
+      }
+    },
+    "images": {
+      "description": "Images used inside graphics (avatars, marks); copied next to the EffectCraft project.",
+      "type": "object",
+      "additionalProperties": { "type": "object", "required": ["path"], "properties": { "path": { "type": "string" }, "credit": { "type": "string" } } }
+    },
+    "blocks": {
+      "description": "Butted back to back in order. A block is either `silence` seconds (no speech) or `ranges` of one source (kept speech; several ranges = jump cut inside the block).",
+      "type": "array", "minItems": 1,
+      "items": {
+        "type": "object", "required": ["id", "shots"],
+        "properties": {
+          "id": { "type": "string" },
+          "silence": { "type": "number", "exclusiveMinimum": 0 },
+          "source": { "type": "string" },
+          "ranges": { "type": "array", "items": { "type": "array", "items": { "type": "number" }, "minItems": 2, "maxItems": 2 } },
+          "text": { "type": "string", "description": "expected speech, for review" },
+          "shots": {
+            "type": "array", "minItems": 1,
+            "items": {
+              "type": "object", "required": ["visual"],
+              "properties": {
+                "visual": { "type": "string", "description": "a source id (face video follows the block's ranges), a still id, or 'endcard'" },
+                "at": { "$ref": "#/$defs/anchor", "description": "shot start; numbers are seconds from the block start" },
+                "center_x": { "type": "number", "description": "source-pixel x of the static 9:16 crop for this shot" }
+              }
+            }
+          }
+        },
+        "oneOf": [ { "required": ["silence"] }, { "required": ["ranges", "source"] } ]
+      }
+    },
+    "punch_ins": {
+      "type": "object",
+      "properties": {
+        "mode": { "enum": ["jump_cuts", "none"] },
+        "scale": { "type": "number" },
+        "min_source_gap_s": { "type": "number" }
+      }
+    },
+    "grade": { "type": "object", "description": "per source: {lumetri: {param: value}} (FilmCraft Color Grading)" },
+    "captions": {
+      "type": "object", "required": ["source"],
+      "properties": {
+        "source": { "type": "string" },
+        "mode": { "enum": ["karaoke_word"] },
+        "strip_trailing": { "type": "string" },
+        "emphasis": { "type": "array", "items": { "type": "string" } },
+        "replace": { "type": "object", "additionalProperties": { "type": "string" } },
+        "style": { "type": "object", "description": "overrides of the kit karaoke params (+ `emphasis` colour)" }
+      }
+    },
+    "title": {
+      "type": "object", "required": ["text", "from", "to"],
+      "properties": { "text": { "type": "string", "description": "*accent* words, ' / ' line breaks" }, "params": { "type": "object", "description": "kit title template overrides" }, "from": { "$ref": "#/$defs/anchor" }, "to": { "$ref": "#/$defs/anchor" } }
+    },
+    "overlays": {
+      "type": "array",
+      "items": {
+        "type": "object", "required": ["id", "type"],
+        "properties": {
+          "id": { "type": "string" },
+          "type": { "enum": ["titlebox", "tag", "label", "lowerthird", "oliva_card"] },
+          "static": { "type": "boolean" },
+          "params": { "type": "object" },
+          "from": { "$ref": "#/$defs/anchor" },
+          "to": { "$ref": "#/$defs/anchor" },
+          "duration": { "type": "number" },
+          "on_visual": { "type": "string", "description": "place over every shot showing this visual" }
+        }
+      }
+    },
+    "end_card": { "type": "object", "required": ["block"], "properties": { "block": { "type": "string" }, "params": { "type": "object" } } },
+    "audio": {
+      "type": "object",
+      "properties": {
+        "reference_lufs": { "type": "number", "description": "voice and bed are first matched to this level (default -16)" },
+        "voice": { "type": "object", "properties": { "source": { "type": "string" }, "highpass_hz": { "type": "number" }, "edge_fade_frames": { "type": "number" } } },
+        "bed": {
+          "type": "object", "required": ["path", "under_db", "open_db"],
+          "properties": {
+            "path": { "type": "string" }, "credit": { "type": "string" }, "source_in": { "type": "number" },
+            "under_db": { "type": "number" }, "open_db": { "type": "number" }, "ramp_s": { "type": "number" },
+            "open": { "type": "array", "items": { "$ref": "#/$defs/anchor" } },
+            "fade_out_s": { "type": "number" }
+          }
+        },
+        "master": { "type": "object", "properties": { "lufs": { "type": "number" }, "true_peak_dbtp": { "type": "number" }, "limiter_db": { "type": "number" } } }
+      }
+    },
+    "export": { "type": "object", "required": ["path"], "properties": { "path": { "type": "string" }, "preset": { "type": "string" } } },
+    "decisions": { "type": "array", "items": { "type": "string" } }
+  },
+  "patternProperties": { "^\\$": {} },
+  "additionalProperties": false,
+  "$defs": {
+    "xy": { "type": "array", "items": { "type": "number" }, "minItems": 2, "maxItems": 2 },
+    "anchor": {
+      "oneOf": [
+        { "type": "number" },
+        { "type": "object", "required": ["block"], "properties": { "block": { "type": "string" }, "edge": { "enum": ["start", "end"] }, "offset": { "type": "number" } } },
+        { "type": "object", "required": ["word", "near"], "properties": { "word": { "type": "string" }, "near": { "type": "number", "description": "source seconds" }, "source": { "type": "string" }, "offset": { "type": "number" } } },
+        { "type": "object", "required": ["src"], "properties": { "src": { "type": "number" }, "offset": { "type": "number" } } },
+        { "type": "object", "required": ["shot", "index"], "properties": { "shot": { "type": "string" }, "index": { "type": "integer" }, "offset": { "type": "number" } } }
+      ]
+    }
+  }
+}

@@ -1,0 +1,161 @@
+{
+  "$schema": "../../pipeline/schema/edit-intent.schema.json",
+  "intent_version": "0.1",
+  "id": "harmonic-beacon-piloto",
+  "version": "v4",
+  "language": "es",
+  "description": "Harmonic Beacon pilot reel, v3's approved cut (Ani, 2026-12-14) restated in the CraftStudio kit grammar: same blocks, source ranges, shots and Oliva texts; new look (full-frame 9:16 on Ani, karaoke captions, word-by-word hook title, Oliva cards, part labels, end card) built with EffectCraft and assembled/mixed/exported by FilmCraft.",
+  "vars": {
+    "cc": "${HOME}/.local/share/daimon-gateway/topics/ContentCreators--5960968026-61618",
+    "raw": "${cc}/research/raw/harmonic-beacon",
+    "work": "${HOME}/.local/share/daimon-gateway/topics/CraftStudio--5960968026-61920/work/beacon"
+  },
+  "style": { "spec": "kit/tokens/style-spec.json", "identity": "kit/tokens/identity.json" },
+  "frame": { "width": 1080, "height": 1920, "fps": 30 },
+
+  "sources": {
+    "ani": {
+      "kind": "video",
+      "path": "${raw}/source/MVI_5695-0050-0300-720p.mp4",
+      "words": "${cc}/pilot/work/words.json",
+      "words_format": "faster-whisper segments [{words:[{w,s,e,p}]}]",
+      "note": "Ani's 00:50-03:00 cut of MVI_5695, 1280x720 25 fps; t=0 here == 00:50 of the original",
+      "credit": "Ani (AlterMundi), MVI_5695; only Ani appears (consent update 2026-12-14)",
+      "reframe": { "mode": "static_crop", "aspect": "9:16", "center": [630, 360], "punch_center_y": 400 }
+    }
+  },
+
+  "stills": {
+    "listen": { "path": "${cc}/pilot/listen-mockup/listen-mockup-390.png", "fit": "cover", "focus": [0.5, 0.5], "push": [1.0, 1.04],
+                "credit": "Listen screen recreation rendered from the webapp's own code (early-birds 7e3a312); labelled 'recreación' on screen", "disclosure": "recreacion" },
+    "device": { "path": "${raw}/assets-local/beacon-device.jpg", "fit": "cover", "focus": [0.55, 0.5], "push": [1.0, 1.15],
+                "credit": "harmonicbeacon.com (published material, consent 2026-12-14); shows Nico (consented)" },
+    "rasg": { "path": "${raw}/assets-local/beacon-device.jpg", "fit": "cover", "focus": [0.56, 0.52], "push": [1.9, 2.15],
+              "credit": "harmonicbeacon.com (published material); detail crop of beacon-device.jpg" },
+    "chain": { "path": "${raw}/assets-repos/beacon-instrumento.jpg", "fit": "cover", "focus": [0.6, 0.5], "push": [1.0, 1.1],
+               "credit": "AlterMundi Beacon repository asset (beacon-instrumento.jpg)" },
+    "spatial": { "path": "${raw}/site/img/beacon-spatializer-interface.webp", "fit": "fit_blur", "focus": [0.5, 0.5], "push": [1.0, 1.06],
+                 "credit": "harmonicbeacon.com (published material): Beacon spatializer interface" },
+    "cad": { "path": "${raw}/assets-repos/rasgador-render-iso.png", "fit": "cover", "focus": [0.5, 0.5], "push": [1.0, 1.1],
+             "credit": "AlterMundi rasgador repository render (rasgador-render-iso.png)" },
+    "people": { "path": "${raw}/site/img/hero-session.jpg", "fit": "cover", "focus": [0.5, 0.55], "push": [1.0, 1.12],
+                "credit": "harmonicbeacon.com hero-session.jpg (published material, everyone's consent 2026-12-14)" }
+  },
+  "images": {
+    "oliva_neutral": { "path": "${raw}/assets-local/Oliva-V3-neutra.png", "credit": "Oliva avatar V3 (own identity asset)" },
+    "oliva_wave": { "path": "${raw}/assets-local/Oliva-V3-saludo.png", "credit": "Oliva avatar V3 (own identity asset)" },
+    "mark": { "path": "${cc}/pilot/work/mark.png", "credit": "Harmonic Beacon mark (rendered from assets-local/mark.svg)" }
+  },
+
+  "blocks": [
+    { "id": "hook", "silence": 3.6, "shots": [ { "visual": "listen" }, { "visual": "device", "at": 0.9 } ] },
+    { "id": "A1a", "source": "ani", "ranges": [[7.26, 9.10], [10.44, 11.36]], "text": "Y para explicar qué es el Harmonic Beacon, … es dos cosas.",
+      "shots": [ { "visual": "ani", "center_x": 660 } ] },
+    { "id": "A1b", "source": "ani", "ranges": [[11.58, 16.22]], "text": "Por un lado, es un proyecto de investigación de la Asociación Civil AlterMundi,",
+      "shots": [ { "visual": "ani", "center_x": 640 } ] },
+    { "id": "A1c", "source": "ani", "ranges": [[16.24, 21.90]], "text": "y por otro lado, es el instrumento en sí que es el que genera esta superficie armónica resonante.",
+      "shots": [ { "visual": "ani", "center_x": 610 }, { "visual": "chain", "at": { "word": "en", "near": 18.42 } } ] },
+    { "id": "A2a", "source": "ani", "ranges": [[25.62, 26.42], [31.48, 33.24]], "text": "es … una guitarra con modificaciones.",
+      "shots": [ { "visual": "device" } ] },
+    { "id": "A2b", "source": "ani", "ranges": [[34.40, 42.22]], "text": "Cada una de las cuerdas de esta guitarra está afinada a una de las frecuencias dentro de la escala armónica natural.",
+      "shots": [ { "visual": "ani", "center_x": 640 }, { "visual": "spatial", "at": { "word": "está", "near": 37.86 } } ] },
+    { "id": "A4", "source": "ani", "ranges": [[83.46, 93.50]], "text": "El instrumento funciona con un motor que lo que hace es rasgar las cuerdas de la guitarra cada x cantidad de tiempo, lo que hace que se mantengan excitadas constantemente.",
+      "shots": [ { "visual": "ani", "center_x": 660 }, { "visual": "rasg", "at": { "word": "que", "near": 84.86 } },
+                 { "visual": "cad", "at": { "word": "cada", "near": 87.92 } }, { "visual": "ani", "at": { "src": 89.92 }, "center_x": 600 } ] },
+    { "id": "A5a", "source": "ani", "ranges": [[93.82, 103.46]], "text": "Esto genera que los armónicos empiecen a apilar unos encima del otro y generen una sensación de lo que le decimos una pareidolia,",
+      "shots": [ { "visual": "ani", "center_x": 640 } ] },
+    { "id": "A5b", "source": "ani", "ranges": [[103.40, 104.00], [105.06, 106.92]], "text": "como cuando, … miramos las nubes y vemos formas y",
+      "shots": [ { "visual": "ani", "center_x": 650 } ] },
+    { "id": "A5c", "source": "ani", "ranges": [[111.48, 112.98]], "text": "pero con el sonido,",
+      "shots": [ { "visual": "ani", "center_x": 630 } ] },
+    { "id": "A6", "source": "ani", "ranges": [[116.38, 124.22]], "text": "escuchando … agudísimas … graves … naturalmente por la guitarra,",
+      "shots": [ { "visual": "ani", "center_x": 650 }, { "visual": "people", "at": { "word": "que", "near": 120.02 } } ] },
+    { "id": "oliva", "silence": 6.0, "shots": [ { "visual": "listen" } ] },
+    { "id": "end", "silence": 4.0, "shots": [ { "visual": "endcard" } ] }
+  ],
+
+  "punch_ins": {
+    "mode": "jump_cuts",
+    "$comment": "Every same-take jump cut toggles the framing 1.00 <-> 1.20 (style-spec punch_in: a snap that hides a jump cut). A still between two face shots resets to 1.00. The spec's 8 s min gap is for emphasis punches; the approved cut has 6 jump cuts in 57 s of speech, so all are hidden.",
+    "scale": 1.2,
+    "min_source_gap_s": 0.12
+  },
+
+  "grade": { "ani": { "lumetri": { "contrast": 8, "saturation": 106, "sharpen": 18, "temperature": 3 } } },
+
+  "captions": {
+    "source": "ani",
+    "mode": "karaoke_word",
+    "strip_trailing": ",.;:…",
+    "emphasis": ["harmonic", "beacon", "altermundi", "guitarra", "motor", "pareidolia", "armónicos", "nubes", "armónica", "natural", "agudísimas", "graves"],
+    "style": { "emphasis": "leaf" },
+    "replace": { "beacon": "Beacon", "beacon,": "Beacon," },
+    "$comment": "Groups of <= 3 words / 16 chars (style-spec), regrouped per block so no group straddles a cut, clipped to the block end. GOLD_WORDS from v3 rest in leaf and light up gold like every active word."
+  },
+
+  "title": {
+    "text": "Una *guitarra* / que nadie toca.",
+    "params": { "capHeightFrac": 0.045, "strokeWidthFrac": 0.05, "shadow": { "enabled": true, "color": "ink", "opacity": 170, "distanceFrac": 0.03, "softnessFrac": 0.2 } },
+    "from": { "block": "hook" }, "to": { "block": "hook", "edge": "end" },
+    "$comment": "v3's hook sentence ('El sonido de fondo de Listen sale de una guitarra que nadie toca.') shortened to its promise (2 lines, 5 words): at the measured cap height Spanish lines hold 2-3 words, and the band title that follows carries '¿Qué es el sonido de fondo?'. Cap height 4.5 % H (spec 5.5 %) so 'que nadie toca.' stays on one line. Hook title builds word by word (0.2 s) and leaves on the first cut to Ani (end of the 3.6 s hook; the listen->device cut at 0.9 s is inside the hook)."
+  },
+
+  "overlays": [
+    { "id": "band", "type": "titlebox", "static": true, "params": { "kicker": "HARMONIC BEACON", "title": "¿Qué es el sonido de fondo?" },
+      "from": { "block": "A1a" }, "to": { "block": "oliva" } },
+    { "id": "tag_hook", "type": "tag", "static": true, "params": { "text": "Pantalla de Listen · recreación hecha con su código", "yFrac": 0.86 },
+      "on_visual": "listen", "$comment": "Every shot that shows the Listen screen gets the 'recreación' label (Ani, v2 decisions)." },
+    { "id": "lt_ani", "type": "lowerthird", "params": { "name": "Ani", "role": "AlterMundi" },
+      "from": { "block": "A1a" }, "duration": 2.6 },
+    { "id": "lab_1", "type": "label", "params": { "text": "1 · Investigación", "typeYFrac": 0.135 },
+      "from": { "word": "Por", "near": 11.62 }, "to": { "block": "A1c" } },
+    { "id": "lab_2", "type": "label", "params": { "text": "2 · Instrumento", "typeYFrac": 0.135 },
+      "from": { "word": "y", "near": 16.28 }, "to": { "shot": "A1c", "index": 1 } },
+    { "id": "lab_device", "type": "label", "params": { "text": "La guitarra del Beacon", "typeYFrac": 0.31 },
+      "from": { "block": "A2a" }, "to": { "block": "A2b" } },
+    { "id": "lab_rasg", "type": "label", "params": { "text": "El motor que rasguea", "typeYFrac": 0.31 },
+      "from": { "shot": "A4", "index": 1 }, "to": { "shot": "A4", "index": 2 } },
+    { "id": "lab_people", "type": "label", "params": { "text": "Una sesión de escucha", "typeYFrac": 0.31 },
+      "from": { "shot": "A6", "index": 1 }, "to": { "block": "oliva" } },
+    { "id": "c_series", "type": "oliva_card", "params": { "label": "Oliva · dato", "text": "Cada cuerda, un armónico de 40,4 Hz: 40 · 81 · 121 · 162 …", "avatar": "oliva_neutral" },
+      "from": { "word": "está", "near": 37.86 }, "to": { "block": "A4" } },
+    { "id": "c_motor", "type": "oliva_card", "params": { "label": "Oliva · dato", "text": "Un motor rasguea. Nadie la toca.", "avatar": "oliva_neutral" },
+      "from": { "shot": "A4", "index": 1 }, "to": { "shot": "A4", "index": 3 } },
+    { "id": "c_pareidolia", "type": "oliva_card", "params": { "label": "Oliva · nota", "text": "Pareidolia armónica: tu oído encuentra melodías que nadie tocó.", "avatar": "oliva_neutral" },
+      "from": { "word": "pareidolia,", "near": 102.84 }, "to": { "block": "A5c", "edge": "end" } },
+    { "id": "lt_oliva", "type": "lowerthird", "params": { "name": "Oliva", "role": "daimon de Ani", "yFrac": 0.5 },
+      "from": { "block": "oliva" }, "duration": 2.4 },
+    { "id": "c_listen", "type": "oliva_card", "params": { "label": "Oliva", "text": "El sonido de fondo de Listen es una grabación larga del Beacon: «Luz de mañana», unas 2 horas en loop.", "avatar": "oliva_wave", "yFrac": 0.56, "fillOpacity": 95 },
+      "from": { "block": "oliva", "offset": 0.4 }, "to": { "block": "oliva", "edge": "end" } }
+  ],
+
+  "end_card": {
+    "block": "end",
+    "params": { "kicker": "¿Querés escucharlo?", "verb": "comentá", "keyword": "BEACON", "sub": "y te pasamos el link",
+                "mark": "mark", "avatar": "oliva_wave",
+                "credits": ["Ani + Oliva, su daimon", "Harmonic Beacon es un programa de AlterMundi"] }
+  },
+
+  "audio": {
+    "voice": { "source": "ani", "highpass_hz": 70, "edge_fade_frames": 1 },
+    "bed": {
+      "path": "${raw}/source/luz-de-manana-5120-5250.flac",
+      "credit": "Harmonic Beacon, 'Luz de mañana' (recording), 51:20-52:50 of the master, cut by CompAII",
+      "under_db": -19, "open_db": -6, "ramp_s": 0.7,
+      "open": [ { "block": "hook" }, { "block": "oliva" }, { "block": "end" } ],
+      "fade_out_s": 0.8,
+      "$comment": "Levels relative to the voice (both matched to -16 LUFS first, as v3); the export then normalises the mix to -14 LUFS / -1 dBTP (style-spec sound). A bed is a chosen departure from the references (none measured), decided by Ani for this reel."
+    },
+    "master": { "lufs": -14, "true_peak_dbtp": -1, "limiter_db": -1.5 }
+  },
+
+  "export": { "path": "${work}/out/harmonic-beacon-piloto-v4.mp4", "preset": "kit/filmcraft/presets/export-reel.json" },
+
+  "decisions": [
+    "Ani v2: Listen plays a recording; never say 'en vivo'. The Listen screen is a labelled recreación.",
+    "Ani v2: Oliva's parts are on-screen text only (Oliva cards).",
+    "Ani v2/v3: band title '¿Qué es el sonido de fondo?' (now a style-spec title box).",
+    "Ani v3: bed = 'Luz de mañana' excerpt at -19 dB under the voice, -6 dB in hook / Oliva card / end, limiter -1.5 dBFS.",
+    "Ani v3: the cut list (BLOCKS) is approved; v4 keeps it frame for frame."
+  ]
+}

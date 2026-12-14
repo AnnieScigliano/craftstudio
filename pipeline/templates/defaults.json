@@ -1,0 +1,32 @@
+{
+  "$comment": "Defaults for the pipeline's own EffectCraft templates (pipeline/templates). Colour names resolve against kit/tokens/identity.json. Sizes ending in Frac are fractions of frame height unless noted; px values are at 1080x1920. The kit templates (title, callout, lowerthird) keep kit/effectcraft/defaults.json + kit/tokens/style-spec.json.",
+  "titlebox": {
+    "kicker": "HARMONIC BEACON", "title": "", "yFrac": 0.085,
+    "kickerFont": "Inter/Bold", "kickerSizeFrac": 0.0125, "kickerColor": "gold", "kickerTracking": 320,
+    "titleFont": "Cormorant Garamond/SemiBold", "titleItalic": false, "titleSizeFrac": 0.03, "titleColor": "bone",
+    "fill": "ink", "fillOpacity": 85, "radius": 20, "padXFrac": 0.55, "padYFrac": 0.34, "gapFrac": 0.22,
+    "$source": "style-spec title_box: ink 85 %, radius 20 px (measured 18-20), bone text; kicker/title pairing chosen"
+  },
+  "tag": {
+    "text": "", "yFrac": 0.16, "font": "Inter/Medium", "sizeFrac": 0.0135, "textColor": "bone", "tracking": 10,
+    "fill": "ink", "fillOpacity": 78, "padXFrac": 0.85, "padYFrac": 0.55, "dot": "gold"
+  },
+  "olivacard": {
+    "label": "OLIVA · DATO", "text": "", "yFrac": 0.135, "avatar": null,
+    "marginX": 56, "padX": 40, "padY": 34, "radius": 28, "fill": "ink", "fillOpacity": 88, "accent": "gold",
+    "labelFont": "Inter/Bold", "labelSizeFrac": 0.0122, "labelColor": "gold", "labelTracking": 220, "labelGap": 22,
+    "bodyFont": "Inter/SemiBold", "bodySizeFrac": 0.026, "bodyColor": "bone", "lineSpacing": 1.22,
+    "avatarWidth": 190, "avatarGap": 26, "avatarNudge": 18, "avatarDrop": 26, "avatarMinPanelH": 200,
+    "inFrames": 6, "outFrames": 5, "riseFrac": 0.012
+  },
+  "endcard": {
+    "bg": "ink", "kicker": "¿Querés escucharlo?", "verb": "comentá", "keyword": "BEACON", "sub": "y te pasamos el link",
+    "mark": null, "markHeight": 220, "markY": 0.17,
+    "avatar": null, "avatarHeight": 330, "avatarY": 0.735,
+    "credits": [], "creditY": 0.875, "creditGap": 0.026,
+    "kickerFont": "Cormorant Garamond/SemiBold", "bodyFont": "Inter/Bold",
+    "kickerSizeFrac": 0.05, "verbSizeFrac": 0.026, "keywordSizeFrac": 0.07, "subSizeFrac": 0.024, "creditSizeFrac": 0.0175,
+    "kickerY": 0.33, "verbY": 0.405, "chipY": 0.48, "subY": 0.56,
+    "kickerColor": "bone", "keywordFill": "gold", "keywordText": "ink", "subColor": "sky", "creditColor": "bone", "credit2Color": "#B9AE98"
+  }
+}

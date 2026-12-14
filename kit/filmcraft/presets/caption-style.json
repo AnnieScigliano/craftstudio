@@ -1,0 +1,6 @@
+{
+  "$comment": "Fallback caption look when the EffectCraft karaoke overlay is not used: FilmCraft caption track style (captions.setStyle). Bold Inter, bone fill, ink outline, no box (size and outline are in FilmCraft caption units, which scale with frame height / 1080: 37 -> about 65 px = 3.4 % H on 1920), lower-middle of frame (bottom margin 0.30 = y about 70%). `maxChars`/`lines` feed transcript.createCaptions for 1-3 word groups.",
+  "newTrack": { "format": "Subtitle", "name": "captions", "language": "es" },
+  "style": { "font": "Inter", "fontStyle": "Bold", "size": 37, "color": "#F4EEE2", "background": false, "outline": 2.5, "outlineColor": "#16120D", "align": "center", "anchor": "bottom", "margin": 0.30, "lineSpacing": 1.0 },
+  "createCaptions": { "maxChars": 16, "lines": 1 }
+}

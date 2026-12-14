@@ -1,0 +1,86 @@
+{
+ "$comment": "Example word timings in seconds (e.g. from Groq Whisper word timestamps).",
+ "language": "es",
+ "words": [
+  {
+   "text": "Le",
+   "start": 0.3,
+   "end": 0.42
+  },
+  {
+   "text": "di",
+   "start": 0.42,
+   "end": 0.58
+  },
+  {
+   "text": "a",
+   "start": 0.58,
+   "end": 0.64
+  },
+  {
+   "text": "mi",
+   "start": 0.64,
+   "end": 0.8
+  },
+  {
+   "text": "daimon",
+   "start": 0.8,
+   "end": 1.25
+  },
+  {
+   "text": "un",
+   "start": 1.4,
+   "end": 1.52
+  },
+  {
+   "text": "editor",
+   "start": 1.52,
+   "end": 1.95
+  },
+  {
+   "text": "de",
+   "start": 1.95,
+   "end": 2.05
+  },
+  {
+   "text": "video,",
+   "start": 2.05,
+   "end": 2.55
+  },
+  {
+   "text": "y",
+   "start": 2.8,
+   "end": 2.9
+  },
+  {
+   "text": "armó",
+   "start": 2.9,
+   "end": 3.3
+  },
+  {
+   "text": "este",
+   "start": 3.3,
+   "end": 3.55
+  },
+  {
+   "text": "reel",
+   "start": 3.55,
+   "end": 3.95
+  },
+  {
+   "text": "solita.",
+   "start": 3.95,
+   "end": 4.6
+  },
+  {
+   "text": "Sin",
+   "start": 4.9,
+   "end": 5.1
+  },
+  {
+   "text": "Adobe.",
+   "start": 5.1,
+   "end": 5.7
+  }
+ ]
+}

@@ -1,0 +1,8 @@
+{
+  "$comment": "Whoosh-zoom transition at a cut between two V1 clips: the outgoing clip scales 100 -> zoomOut over the last `frames/2`, the incoming clip lands from zoomIn -> 100 over the first `frames/2`, and the EffectCraft Transition overlay (transition.mov, alpha) goes in the plan's overlays on V3, starting frames/2 before the cut. Optional: the references use hard cuts only.",
+  "frames": 8,
+  "zoomOut": 130,
+  "zoomIn": 130,
+  "overlay": "transition.mov",
+  "track": "V3"
+}

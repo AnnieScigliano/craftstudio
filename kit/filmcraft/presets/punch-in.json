@@ -1,0 +1,8 @@
+{
+  "$comment": "Punch-in on a V1 clip (style-spec punch_in, measured): a 1.20x snap used to hide a jump cut, held until the next cut, no ease. When the punch starts at the clip's first frame and lasts to its end, fcbatch.py sets a static Motion scale (no keyframes). Otherwise it writes Motion scale keyframes: inFrames 0 = hold-key snap; inFrames > 0 = ease-out ramp with the given influence; outFrames 0 = stays until `until`, then snaps back. Optional slow push (style-spec punch_in.slow_push): use `pushIns` in the plan (1.00 -> 1.15 over the shot, ease-in).",
+  "scale": 120,
+  "inFrames": 0,
+  "outFrames": 0,
+  "inInfluence": 0.85,
+  "slowPush": { "from": 100, "to": 115, "interpolation": "easeIn" }
+}

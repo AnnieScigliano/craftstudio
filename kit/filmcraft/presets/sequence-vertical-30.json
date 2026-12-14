@@ -1,0 +1,5 @@
+{
+  "$comment": "file.newSequence params: vertical reel, 1080x1920, 30 fps, 48 kHz stereo, three video tracks (V1 footage, V2 overlays/captions, V3 transitions).",
+  "command": "file.newSequence",
+  "params": { "name": "reel", "width": 1080, "height": 1920, "fps": 30, "sampleRate": 48000, "video": 3, "audio": 2, "mix": "Stereo" }
+}

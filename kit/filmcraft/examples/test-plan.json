@@ -1,0 +1,19 @@
+{
+  "$comment": "End-to-end test: synthetic 1080x1920 clip with a tone, a jump cut hidden by a 1.20x punch-in, karaoke captions (EffectCraft alpha, V2) and the word-by-word hook title (V3) until the first cut. Paths are relative to this file; renders go to the work folder.",
+  "project": "e2e",
+  "media": {
+    "take": "../../../../work/kit/test/clip.mp4",
+    "karaoke": "../../../../work/kit/build/karaoke.mov",
+    "title": "../../../../work/kit/build/title.mov"
+  },
+  "clips": [
+    { "media": "take", "track": "V1", "at": 0.0, "in": 0.0, "duration": 2.0 },
+    { "media": "take", "track": "V1", "at": 2.0, "in": 2.4, "duration": 3.6 }
+  ],
+  "punchIns": [ { "clip": 1, "at": 2.0 } ],
+  "overlays": [
+    { "media": "karaoke", "track": "V2", "at": 0.0, "duration": 5.6 },
+    { "media": "title", "track": "V3", "at": 0.0, "duration": 2.0 }
+  ],
+  "export": { "path": "../../../../work/kit/e2e/reel.mp4" }
+}

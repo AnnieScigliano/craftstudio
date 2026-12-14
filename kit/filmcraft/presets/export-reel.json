@@ -1,0 +1,27 @@
+{
+  "$comment": "export.presets.save params (FilmCraft 0.21.1). Saved once into the FilmCraft data dir (`--data-dir`), then used as file.exportMedia {preset}. Loudness normalisation is native: settings.effects.loudness {target_lufs -14, true_peak_dbtp -1 (set through `settings`; the flat loudnessLufs key alone leaves the -2 dBTP default)}. export-presets.json next to this file is the same preset in FilmCraft's own export.presets.export format (import with export.presets.import).",
+  "command": "export.presets.save",
+  "params": {
+    "name": "CraftStudio Reel 1080x1920",
+    "from": "Match Source – Adaptive High Bitrate",
+    "category": "CraftStudio",
+    "description": "Vertical reel: H.264 High, 1080x1920 30 fps, CRF 18, AAC 320k, -14 LUFS / -1 dBTP (style-spec sound)",
+    "format": "h264",
+    "width": 1080,
+    "height": 1920,
+    "fps": 30,
+    "h264Profile": "high",
+    "bitrateMode": "crf",
+    "crf": 18,
+    "loudnessLufs": -14,
+    "settings": {
+      "effects": {
+        "loudness": {
+          "enabled": true,
+          "target_lufs": -14.0,
+          "true_peak_dbtp": -1.0
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,117 @@
+{
+  "format": "filmcraft.export-presets",
+  "version": 1,
+  "presets": [
+    {
+      "name": "CraftStudio Reel 1080x1920",
+      "category": "CraftStudio",
+      "description": "Vertical reel: H.264 High, 1080x1920 30 fps, CRF 18, AAC 320k, -14 LUFS / -1 dBTP (style-spec sound)",
+      "settings": {
+        "format": "h264",
+        "path": "",
+        "range": null,
+        "scale": 1.0,
+        "includeAudio": true,
+        "quality": 90,
+        "bitrateKbps": 10000,
+        "burnCaptions": false,
+        "partOfBatch": false,
+        "maxThreads": 0,
+        "proresProfile": "",
+        "dnxProfile": "",
+        "apvProfile": "",
+        "mxfVideoCodec": "dnxhr",
+        "sdr": false,
+        "alpha": false,
+        "exrCompression": "none",
+        "frameSize": [
+          1080,
+          1920
+        ],
+        "frameRate": {
+          "num": 30,
+          "den": 1
+        },
+        "scaling": "scaleToFit",
+        "pixelAspect": null,
+        "fieldOrder": "progressive",
+        "h264Profile": "high",
+        "h264IntraOnly": false,
+        "h264Level": null,
+        "bitrateMode": "crf",
+        "crf": 18.0,
+        "hardwareEncoding": "off",
+        "gpuRendering": "off",
+        "maxBitrateKbps": null,
+        "adaptiveBitrate": 0.2,
+        "keyframeDistance": null,
+        "renderAtMaxDepth": false,
+        "maxRenderQuality": false,
+        "audio": {
+          "codec": "aac",
+          "sample_rate": 48000,
+          "channels": 2,
+          "bitrate_kbps": 320,
+          "bits": 16,
+          "float": false,
+          "flac_level": 5
+        },
+        "multiplexer": "mp4",
+        "captionSidecar": null,
+        "effects": {
+          "image_overlay": {
+            "enabled": false,
+            "path": "",
+            "placement": "topRight",
+            "offset": [
+              0.0,
+              0.0
+            ],
+            "size_percent": 15.0,
+            "opacity": 100.0
+          },
+          "name_overlay": {
+            "enabled": false,
+            "text": "",
+            "placement": "bottomCenter",
+            "offset": [
+              0.0,
+              0.0
+            ],
+            "size_percent": 5.0,
+            "opacity": 100.0
+          },
+          "timecode_overlay": {
+            "enabled": false,
+            "text": "",
+            "placement": "bottomCenter",
+            "offset": [
+              0.0,
+              0.0
+            ],
+            "size_percent": 5.0,
+            "opacity": 100.0
+          },
+          "video_limiter": {
+            "enabled": false,
+            "min_percent": 0.0,
+            "max_percent": 100.0
+          },
+          "loudness": {
+            "enabled": true,
+            "target_lufs": -14.0,
+            "true_peak_dbtp": -1.0
+          }
+        },
+        "metadata": {
+          "title": "",
+          "creator": "",
+          "copyright": "",
+          "description": "",
+          "comment": ""
+        }
+      }
+    }
+  ],
+  "favorites": []
+}

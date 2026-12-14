@@ -1,0 +1,10 @@
+*.mp4
+*.mov
+*.webm
+*.wav
+*.flac
+/out/
+/work/
+target/
+node_modules/
+*.ecproj.bak

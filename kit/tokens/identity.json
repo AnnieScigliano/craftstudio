@@ -1,0 +1,16 @@
+{
+  "$comment": "Seed identity tokens. Colors come from the Harmonic Beacon pilot plus Oliva's olive green; refined by kit/references analysis.",
+  "color": {
+    "ink": "#16120D",
+    "bone": "#F4EEE2",
+    "gold": "#C9A24E",
+    "olive": "#7A8B3C",
+    "leaf": "#A8C256",
+    "sky": "#9CC7E6"
+  },
+  "font": {
+    "caption": "Inter",
+    "title": "Cormorant Garamond"
+  },
+  "frame": { "width": 1080, "height": 1920, "fps": 30 }
+}

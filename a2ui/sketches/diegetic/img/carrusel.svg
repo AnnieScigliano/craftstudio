@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 220" role="img" aria-label="ChoicePicker como carrusel de bobinas de hilo"><rect width="360" height="220" fill="#16120D"/>
+<ellipse cx="180" cy="150" rx="140" ry="34" fill="#241e16" stroke="#3a3226"/>
+<g><rect x="62" y="98" width="30" height="44" fill="#9CC7E6"/><rect x="58" y="94" width="38" height="6" fill="#6b4a2b"/><rect x="58" y="140" width="38" height="6" fill="#6b4a2b"/></g>
+<g><rect x="122" y="88" width="30" height="44" fill="#7A8B3C"/><rect x="118" y="84" width="38" height="6" fill="#6b4a2b"/><rect x="118" y="130" width="38" height="6" fill="#6b4a2b"/></g>
+<g><rect x="186" y="64" width="34" height="52" fill="#C9A24E" stroke="#F4EEE2" stroke-width="2"/><rect x="181" y="58" width="44" height="7" fill="#6b4a2b"/><rect x="181" y="115" width="44" height="7" fill="#6b4a2b"/></g>
+<g><rect x="250" y="98" width="30" height="44" fill="#C8553D"/><rect x="246" y="94" width="38" height="6" fill="#6b4a2b"/><rect x="246" y="140" width="38" height="6" fill="#6b4a2b"/></g>
+<path d="M203 58 C 230 20, 300 30, 330 60" fill="none" stroke="#C9A24E" stroke-width="2"/>
+<text x="180" y="204" fill="#F4EEE2" font-family="Inter,sans-serif" font-size="14" text-anchor="middle">la bobina elegida se levanta y enhebra la máquina</text></svg>

@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 220" role="img" aria-label="Rechazo por revisión vieja como sello lacrado"><rect width="360" height="220" fill="#16120D"/>
+<rect x="40" y="80" width="200" height="50" rx="6" fill="#C9A24E"/><text x="56" y="110" font-family="Inter,sans-serif" font-size="15" font-weight="700" fill="#16120D">Guitarra</text>
+<circle cx="236" cy="80" r="26" fill="#C8553D"/><text x="236" y="85" font-family="Inter,sans-serif" font-size="14" font-weight="700" fill="#F4EEE2" text-anchor="middle">r13</text>
+<g opacity=".7"><path d="M300 150 l-30 -30" stroke="#9CC7E6" stroke-width="4"/><circle cx="306" cy="156" r="14" fill="none" stroke="#9CC7E6" stroke-width="3"/><text x="306" y="161" font-family="Inter,sans-serif" font-size="11" fill="#9CC7E6" text-anchor="middle">r12</text></g>
+<path d="M276 126 q20 20 40 6" fill="none" stroke="#F4EEE2" stroke-width="2" stroke-dasharray="4 4"/>
+<text x="180" y="180" fill="#F4EEE2" font-family="Inter,sans-serif" font-size="14" text-anchor="middle">la herramienta con revisión vieja rebota del sello</text><text x="180" y="200" fill="#cfc6b4" font-family="Inter,sans-serif" font-size="13" text-anchor="middle">vibra la mano · se ve quién cambió (Oliva, r13) · reintentar</text></svg>
